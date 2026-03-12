@@ -1,35 +1,25 @@
-//
-//  Bag.swift
-//  espressoRecipes
-//
-//  Created by Michael Williams on 6/11/16.
-//  Copyright © 2016 Michael D. Williams. All rights reserved.
-//
+import SwiftData
 
-import Foundation
-import RealmSwift
+@Model
+final class Bag {
+    var roaster: String
+    var name: String
+    var weight: Int
+    var tastingNotes: String
+    var roast: String
+    @Relationship(deleteRule: .cascade) var recipes: [Recipe] = []
 
-class Bag: Object {
-    
-    dynamic var bagId = UUID().uuidString
-    
-    dynamic var roaster = ""
-    dynamic var name = ""
-    dynamic var weight = 0
-    dynamic var tastingNotes = ""
-    dynamic var roast = ""
-    
-    
-    convenience init(roaster:String, name:String, weight:Int) {
-        self.init()
+    init(
+        roaster: String = "",
+        name: String = "",
+        weight: Int = 0,
+        tastingNotes: String = "",
+        roast: String = ""
+    ) {
         self.roaster = roaster
         self.name = name
         self.weight = weight
+        self.tastingNotes = tastingNotes
+        self.roast = roast
     }
-    
-    override class func primaryKey() -> String? {
-        return "bagId"
-    }
-    
-    
 }

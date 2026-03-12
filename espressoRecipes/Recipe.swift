@@ -1,34 +1,19 @@
-//
-//  Recipe.swift
-//  espressoRecipes
-//
-//  Created by Michael Williams on 6/10/16.
-//  Copyright © 2016 Michael D. Williams. All rights reserved.
-//
+import SwiftData
 
-import Foundation
-import RealmSwift
+@Model
+final class Recipe {
+    var dose: Int
+    var yield: Int
+    var time: String
+    var notes: String
+    var favorite: Bool
+    var bag: Bag?
 
-class Recipe: Object {
-    
-    dynamic var recipeId = UUID().uuidString
-    dynamic var bag : Bag?
-    dynamic var dose = 0
-    dynamic var yield = 0
-    dynamic var time = ""
-    dynamic var notes = ""
-    dynamic var favorite = false
-    
-    convenience init(dose:Int, yield:Int, time:String) {
-        self.init()
+    init(dose: Int = 0, yield: Int = 0, time: String = "", notes: String = "") {
         self.dose = dose
         self.yield = yield
         self.time = time
+        self.notes = notes
+        self.favorite = false
     }
-    
-    override class func primaryKey() -> String? {
-        return "recipeId"
-    }
-    
-    
 }
